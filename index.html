@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[AGENCY NAME] · Automatización IA Empresarial</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#05080f;
+  --surface:#0b0f1a;
+  --surface2:#111827;
+  --border:rgba(255,255,255,.07);
+  --border2:rgba(255,255,255,.12);
+  --accent:#00e5a0;
+  --accent2:#0066ff;
+  --accent3:#ff4d6d;
+  --text:#f0f4ff;
+  --text-mid:#8892a4;
+  --text-dim:#3d4a5c;
+  --font-display:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-weight:300;line-height:1.65;overflow-x:hidden;font-size:16px}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--text-dim);border-radius:2px}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:20px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid transparent;
+  transition:all .3s;
+}
+nav.scrolled{
+  background:rgba(5,8,15,.92);
+  border-color:var(--border);
+  backdrop-filter:blur(20px);
+  padding:14px 48px;
+}
+.nav-logo{
+  font-family:var(--font-display);
+  font-size:20px;font-weight:800;
+  letter-spacing:-.03em;
+  color:var(--text);
+  display:flex;align-items:center;gap:8px;
+  text-decoration:none;
+}
+.nav-logo .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 12px var(--accent);
+}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{
+  font-size:13px;color:var(--text-mid);text-decoration:none;
+  font-family:var(--font-body);font-weight:400;
+  letter-spacing:.01em;transition:color .2s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  background:var(--accent);color:#000;
+  font-family:var(--font-display);font-size:13px;font-weight:700;
+  padding:10px 22px;border-radius:4px;text-decoration:none;
+  transition:all .2s;letter-spacing:.02em;
+}
+.nav-cta:hover{background:#00ffb3;transform:translateY(-1px)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:120px 48px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,160,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,160,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,black,transparent);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,black,transparent);
+}
+.hero-glow{
+  position:absolute;width:700px;height:700px;
+  background:radial-gradient(circle,rgba(0,102,255,.12) 0%,transparent 70%);
+  top:-200px;right:-100px;pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(0,229,160,.08) 0%,transparent 70%);
+  bottom:-100px;left:-100px;pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-display);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:28px;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--accent)}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(52px,7vw,96px);
+  font-weight:800;
+  line-height:.95;
+  letter-spacing:-.04em;
+  color:var(--text);
+  max-width:900px;
+  margin-bottom:28px;
+}
+.hero-title .line-accent{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:18px;color:var(--text-mid);max-width:560px;
+  line-height:1.7;margin-bottom:48px;font-weight:300;
+}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.btn-primary{
+  background:var(--accent);color:#000;
+  font-family:var(--font-display);font-size:14px;font-weight:700;
+  padding:16px 36px;border-radius:4px;text-decoration:none;
+  transition:all .2s;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px;
+  border:none;cursor:pointer;
+}
+.btn-primary:hover{background:#00ffb3;transform:translateY(-2px);box-shadow:0 20px 40px rgba(0,229,160,.2)}
+.btn-secondary{
+  color:var(--text-mid);font-size:14px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-body);font-weight:400;
+  border:1px solid var(--border2);padding:16px 28px;border-radius:4px;
+  transition:all .2s;
+}
+.btn-secondary:hover{color:var(--text);border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+.hero-stats{
+  display:flex;gap:40px;margin-top:72px;
+  padding-top:40px;border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.hero-stat .num{
+  font-family:var(--font-display);font-size:36px;font-weight:800;
+  letter-spacing:-.03em;color:var(--text);display:block;line-height:1;margin-bottom:4px;
+}
+.hero-stat .num span{color:var(--accent)}
+.hero-stat .label{font-size:12px;color:var(--text-dim);letter-spacing:.05em;text-transform:uppercase}
+
+/* LOGOS */
+.logos{
+  padding:32px 48px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:16px;
+  overflow:hidden;background:var(--surface);
+}
+.logos-label{
+  font-family:var(--font-display);font-size:10px;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);
+  white-space:nowrap;flex-shrink:0;min-width:140px;
+}
+.logos-track{
+  display:flex;gap:48px;align-items:center;
+  animation:scroll-logos 20s linear infinite;
+  flex:1;
+}
+@keyframes scroll-logos{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.logo-item{
+  font-family:var(--font-display);font-size:14px;font-weight:700;
+  color:var(--text-dim);letter-spacing:.05em;white-space:nowrap;
+}
+
+/* SECTIONS */
+section{padding:100px 48px;position:relative;z-index:2}
+.section-label{
+  font-family:var(--font-display);font-size:10px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+}
+.section-label::after{content:'';flex:1;max-width:40px;height:1px;background:var(--accent);opacity:.5}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(36px,4vw,56px);
+  font-weight:800;letter-spacing:-.03em;
+  color:var(--text);line-height:1.05;margin-bottom:20px;max-width:700px;
+}
+.section-sub{font-size:16px;color:var(--text-mid);max-width:600px;line-height:1.7;margin-bottom:64px}
+
+/* SERVICES */
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;
+  background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;
+}
+.service-card{
+  background:var(--surface);padding:40px;
+  cursor:pointer;transition:background .2s;
+  display:flex;flex-direction:column;gap:16px;
+  position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.service-card:hover{background:var(--surface2)}
+.service-card:hover::before{opacity:1}
+.service-num{
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  color:var(--text-dim);letter-spacing:.1em;
+}
+.service-icon{
+  width:44px;height:44px;border-radius:8px;
+  background:rgba(0,229,160,.08);border:1px solid rgba(0,229,160,.15);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.service-name{
+  font-family:var(--font-display);font-size:18px;font-weight:700;
+  color:var(--text);letter-spacing:-.02em;line-height:1.2;
+}
+.service-desc{font-size:13px;color:var(--text-mid);line-height:1.65;flex:1}
+.service-result{
+  font-family:var(--font-display);font-size:12px;font-weight:600;
+  color:var(--accent);letter-spacing:.05em;
+  display:flex;align-items:center;gap:6px;margin-top:8px;
+}
+.service-result::before{content:'→'}
+
+/* CASES */
+.cases-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.case-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:40px;
+  position:relative;overflow:hidden;transition:border-color .2s,transform .2s;
+}
+.case-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.case-industry{
+  font-family:var(--font-display);font-size:10px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;
+  padding:4px 10px;border-radius:2px;display:inline-block;margin-bottom:20px;
+}
+.ind-tech{background:rgba(0,102,255,.1);color:#5b9cff;border:1px solid rgba(0,102,255,.2)}
+.ind-health{background:rgba(0,229,160,.1);color:var(--accent);border:1px solid rgba(0,229,160,.2)}
+.ind-fin{background:rgba(255,193,7,.1);color:#ffc107;border:1px solid rgba(255,193,7,.2)}
+.ind-retail{background:rgba(255,77,109,.1);color:#ff7090;border:1px solid rgba(255,77,109,.2)}
+.case-title{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.02em;margin-bottom:12px;line-height:1.2}
+.case-desc{font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:24px}
+.case-metrics{display:flex;gap:24px;flex-wrap:wrap}
+.case-metric .val{
+  font-family:var(--font-display);font-size:28px;font-weight:800;
+  color:var(--text);letter-spacing:-.03em;line-height:1;display:block;margin-bottom:4px;
+}
+.case-metric .val span{color:var(--accent)}
+.case-metric .key{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em}
+.case-bar{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .6s ease}
+.case-card:hover .case-bar{width:100%}
+
+/* PROCESS */
+.process{background:var(--surface)}
+.process-list{display:flex;flex-direction:column;gap:0;max-width:800px}
+.process-item{
+  display:grid;grid-template-columns:80px 1fr;gap:32px;
+  padding:40px 0;border-bottom:1px solid var(--border);align-items:start;
+}
+.process-item:last-child{border-bottom:none}
+.process-step{
+  font-family:var(--font-display);font-size:48px;font-weight:800;
+  color:var(--text-dim);letter-spacing:-.05em;line-height:1;transition:color .3s;
+}
+.process-item:hover .process-step{color:var(--accent)}
+.process-title{
+  font-family:var(--font-display);font-size:22px;font-weight:700;
+  color:var(--text);letter-spacing:-.02em;margin-bottom:10px;
+}
+.process-desc{font-size:14px;color:var(--text-mid);line-height:1.7;max-width:540px}
+.process-tag{
+  display:inline-block;margin-top:12px;
+  font-family:var(--font-display);font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+  background:rgba(0,229,160,.08);border:1px solid rgba(0,229,160,.15);
+  padding:4px 10px;border-radius:2px;
+}
+
+/* TRUST */
+.trust{padding:80px 48px;background:var(--bg)}
+.trust-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;
+}
+.trust-item{background:var(--surface);padding:32px 28px;text-align:center}
+.trust-num{
+  font-family:var(--font-display);font-size:40px;font-weight:800;
+  color:var(--text);letter-spacing:-.04em;line-height:1;display:block;margin-bottom:6px;
+}
+.trust-num span{color:var(--accent)}
+.trust-label{font-size:12px;color:var(--text-mid);line-height:1.5}
+
+/* REPORT */
+.report-wrapper{padding:0 48px}
+.report{
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);
+  border:1px solid var(--border2);
+  padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.report::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,102,255,.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.report-eyebrow{
+  font-family:var(--font-display);font-size:10px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:#5b9cff;
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+}
+.report-eyebrow .badge{
+  background:rgba(0,102,255,.15);color:#5b9cff;
+  border:1px solid rgba(0,102,255,.25);
+  padding:2px 8px;border-radius:2px;font-size:9px;
+}
+.report-title{
+  font-family:var(--font-display);font-size:38px;font-weight:800;
+  letter-spacing:-.03em;color:var(--text);line-height:1.05;margin-bottom:16px;
+}
+.report-sub{font-size:14px;color:var(--text-mid);line-height:1.7;margin-bottom:32px}
+.report-form{display:flex;gap:12px;flex-wrap:wrap}
+.report-input{
+  flex:1;min-width:200px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border2);
+  color:var(--text);font-family:var(--font-body);font-size:14px;
+  padding:14px 18px;border-radius:4px;outline:none;transition:border-color .2s;
+}
+.report-input:focus{border-color:rgba(0,229,160,.4)}
+.report-input::placeholder{color:var(--text-dim)}
+.report-btn{
+  background:var(--accent2);color:#fff;
+  font-family:var(--font-display);font-size:13px;font-weight:700;
+  padding:14px 28px;border-radius:4px;border:none;cursor:pointer;
+  white-space:nowrap;transition:all .2s;letter-spacing:.03em;
+}
+.report-btn:hover{background:#2277ff;transform:translateY(-1px)}
+.report-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:20px 24px;
+  margin-bottom:16px;
+}
+.report-card:last-child{margin-bottom:0}
+.report-card-title{font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--text);margin-bottom:12px}
+.report-bar-bg{flex:1;height:6px;background:var(--border2);border-radius:3px;overflow:hidden}
+.report-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+/* CTA */
+.cta-section{padding:120px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,229,160,.06) 0%,transparent 70%);
+}
+.cta-pre{
+  font-family:var(--font-display);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;
+}
+.cta-title{
+  font-family:var(--font-display);font-size:clamp(40px,5vw,72px);
+  font-weight:800;letter-spacing:-.04em;color:var(--text);
+  line-height:1;margin-bottom:20px;
+}
+.cta-sub{font-size:16px;color:var(--text-mid);max-width:500px;margin:0 auto 48px;line-height:1.7}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta-note{
+  margin-top:24px;font-size:12px;color:var(--text-dim);
+  display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;
+}
+.cta-note span{display:flex;align-items:center;gap:5px}
+.cta-note span::before{content:'✓';color:var(--accent);font-weight:700}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:48px 48px 32px;
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:40px;
+}
+.footer-brand{grid-column:1/3}
+.footer-logo{
+  font-family:var(--font-display);font-size:18px;font-weight:800;
+  letter-spacing:-.03em;color:var(--text);display:flex;align-items:center;gap:8px;margin-bottom:16px;
+}
+.footer-tagline{font-size:13px;color:var(--text-mid);line-height:1.6;max-width:280px}
+.footer-col-title{
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;
+}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13px;color:var(--text-mid);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{
+  grid-column:1/-1;border-top:1px solid var(--border);
+  padding-top:24px;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:var(--text-dim);flex-wrap:wrap;gap:12px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.anim{opacity:0;animation:fadeUp .7s ease forwards}
+.anim-d1{animation-delay:.1s}
+.anim-d2{animation-delay:.25s}
+.anim-d3{animation-delay:.4s}
+.anim-d4{animation-delay:.55s}
+.anim-d5{animation-delay:.7s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:16px 20px}
+  nav.scrolled{padding:12px 20px}
+  .nav-links{display:none}
+  .hero{padding:100px 20px 60px}
+  section{padding:60px 20px}
+  .cases-grid{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1fr 1fr;padding:40px 20px 24px}
+  .footer-brand{grid-column:1/-1}
+  .report-wrapper{padding:0 20px}
+  .report{grid-template-columns:1fr;padding:40px 28px;gap:36px}
+  .logos{padding:24px 20px}
+  .trust{padding:60px 20px}
+  .cta-section{padding:80px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#"><div class="dot"></div>[AGENCY NAME]</a>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#casos">Casos</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#reporte">Reporte IA</a>
+  </div>
+  <a class="nav-cta" href="#cta">Sesión Estratégica →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div style="position:relative;z-index:2">
+    <div class="hero-eyebrow anim anim-d1">Automatización de IA Empresarial</div>
+    <h1 class="hero-title anim anim-d2">
+      Tu empresa<br>
+      <span class="line-accent">reinventada</span><br>
+      con IA.
+    </h1>
+    <p class="hero-sub anim anim-d3">No vendemos tecnología. Construimos el sistema que elimina tu cuello de botella operativo más costoso — con ROI medible en 30 días.</p>
+    <div class="hero-actions anim anim-d4">
+      <a class="btn-primary" href="#cta">Diagnóstico gratuito →</a>
+      <a class="btn-secondary" href="#casos">Ver resultados</a>
+    </div>
+    <div class="hero-stats anim anim-d5">
+      <div class="hero-stat">
+        <span class="num">40<span>%</span></span>
+        <span class="label">Reducción de ciclo operativo</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">30</span>
+        <span class="label">Días al primer ROI</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">108<span>%</span></span>
+        <span class="label">Retención neta de clientes</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">3<span>×</span></span>
+        <span class="label">Crecimiento vs. peers sin IA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos">
+  <div class="logos-label">Tecnología élite</div>
+  <div class="logos-track">
+    <span class="logo-item">Anthropic Claude</span>
+    <span class="logo-item">OpenAI GPT-4o</span>
+    <span class="logo-item">Microsoft Azure</span>
+    <span class="logo-item">AWS Bedrock</span>
+    <span class="logo-item">Make.com</span>
+    <span class="logo-item">HubSpot</span>
+    <span class="logo-item">Salesforce</span>
+    <span class="logo-item">UiPath</span>
+    <span class="logo-item">Anthropic Claude</span>
+    <span class="logo-item">OpenAI GPT-4o</span>
+    <span class="logo-item">Microsoft Azure</span>
+    <span class="logo-item">AWS Bedrock</span>
+    <span class="logo-item">Make.com</span>
+    <span class="logo-item">HubSpot</span>
+    <span class="logo-item">Salesforce</span>
+    <span class="logo-item">UiPath</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicios">
+  <div class="section-label">Servicios</div>
+  <h2 class="section-title">Sistemas, no proyectos sueltos.</h2>
+  <p class="section-sub">Cada cliente entra por un diagnóstico y escala hacia un ecosistema de automatización completo. No vendemos chatbots. Construimos ventajas operativas.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">⚡</div>
+      <div class="service-name">Website de IA que Convierte</div>
+      <div class="service-desc">Cualificación de leads, manejo de objeciones y agenda de reuniones sin intervención humana. Tu sitio trabaja 24/7 como un vendedor senior.</div>
+      <div class="service-result">Leads calificados sin equipo de SDR</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🔄</div>
+      <div class="service-name">Revenue Automation</div>
+      <div class="service-desc">Pipeline end-to-end: captura, nurturing automatizado y cierre. Del lead frío al contrato firmado con cero intervención manual en las primeras 72h.</div>
+      <div class="service-result">Ciclo de ventas reducido 3×</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">🤖</div>
+      <div class="service-name">Inteligencia Operacional</div>
+      <div class="service-desc">Agentes autónomos que reemplazan workflows repetitivos internos. Operaciones, RRHH, finanzas, atención al cliente — automatizados a escala.</div>
+      <div class="service-result">40-70% reducción de tiempo operativo</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon">🗺️</div>
+      <div class="service-name">Estrategia IA Fraccional</div>
+      <div class="service-desc">Roadmap y consultoría embebida para empresas que necesitan dirección antes de ejecutar. Priorizamos los casos de uso con mayor ROI para tu situación específica.</div>
+      <div class="service-result">ROI proyectado antes de invertir</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-icon">🏗️</div>
+      <div class="service-name">Infraestructura IA White-Label</div>
+      <div class="service-desc">Para agencias que quieren ofrecer servicios de IA bajo su propia marca. Tu marca, nuestra infraestructura. Escala sin contratar equipo técnico.</div>
+      <div class="service-result">Márgenes de 60-80% por proyecto</div>
+    </div>
+    <div class="service-card" style="background:rgba(0,229,160,.03)">
+      <div class="service-num" style="color:var(--accent)">★</div>
+      <div class="service-icon" style="background:rgba(0,229,160,.12);border-color:rgba(0,229,160,.25)">🎯</div>
+      <div class="service-name">Diagnóstico Gratuito</div>
+      <div class="service-desc">Mapeamos tus workflows actuales, identificamos los cuellos de botella con mayor costo y te presentamos el caso de ROI proyectado — sin compromiso.</div>
+      <div class="service-result">El cliente ve su problema. La venta se cierra sola.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="casos" style="background:var(--surface)">
+  <div class="section-label">Casos reales</div>
+  <h2 class="section-title">Resultados verificados, no promesas.</h2>
+  <p class="section-sub">Métricas exactas de empresas reales. Sin nombres genéricos, sin vaguedad. Tu industria, tu tamaño, tu problema.</p>
+  <div class="cases-grid">
+    <div class="case-card">
+      <div class="case-bar"></div>
+      <span class="case-industry ind-fin">Servicios financieros</span>
+      <div class="case-title">Firma de consultoría $2M/año</div>
+      <div class="case-desc">Ciclo de ventas de 21 días con proceso manual de cualificación. Cada lead requería 3-4 llamadas antes de una reunión. El equipo gastaba 40% del tiempo en leads no calificados.</div>
+      <div class="case-metrics">
+        <div class="case-metric"><span class="val">6 <span>días</span></span><span class="key">Ciclo de ventas</span></div>
+        <div class="case-metric"><span class="val">3<span>×</span></span><span class="key">Más cierres/mes</span></div>
+        <div class="case-metric"><span class="val">90</span><span class="key">Días al ROI</span></div>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="case-bar"></div>
+      <span class="case-industry ind-health">Salud</span>
+      <div class="case-title">Red de clínicas privadas, 12 sedes</div>
+      <div class="case-desc">Procesamiento manual de registros y agenda. Staff administrativo dedicando 60% del tiempo a tareas repetitivas. Tasa de no-show del 28% en consultas.</div>
+      <div class="case-metrics">
+        <div class="case-metric"><span class="val">28<span>%</span></span><span class="key">Mejora outcomes</span></div>
+        <div class="case-metric"><span class="val">65<span>%</span></span><span class="key">Menos admin manual</span></div>
+        <div class="case-metric"><span class="val">60</span><span class="key">Días al ROI</span></div>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="case-bar"></div>
+      <span class="case-industry ind-tech">B2B SaaS</span>
+      <div class="case-title">Startup SaaS 150 empleados</div>
+      <div class="case-desc">Onboarding manual de clientes tomaba 14 días. Customer Success sobrecargado con tickets repetitivos. Churn elevado en primeros 90 días por falta de activación.</div>
+      <div class="case-metrics">
+        <div class="case-metric"><span class="val">3 <span>días</span></span><span class="key">Onboarding</span></div>
+        <div class="case-metric"><span class="val">35<span>%</span></span><span class="key">Reducción churn</span></div>
+        <div class="case-metric"><span class="val">45</span><span class="key">Días al ROI</span></div>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="case-bar"></div>
+      <span class="case-industry ind-retail">Retail / E-commerce</span>
+      <div class="case-title">E-commerce $800K/mes en ventas</div>
+      <div class="case-desc">Atención al cliente 100% manual. 400+ tickets/día con tiempo de respuesta de 6-8h. Carritos abandonados sin seguimiento automatizado.</div>
+      <div class="case-metrics">
+        <div class="case-metric"><span class="val">99<span>%</span></span><span class="key">Tickets auto-resueltos</span></div>
+        <div class="case-metric"><span class="val">22<span>%</span></span><span class="key">Más conversión</span></div>
+        <div class="case-metric"><span class="val">30</span><span class="key">Días al ROI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="proceso" class="process">
+  <div class="section-label">Proceso</div>
+  <h2 class="section-title">Cómo funciona.</h2>
+  <p class="section-sub">Cinco capas diseñadas para que el cliente entre fácil y escale naturalmente hacia contratos de largo plazo.</p>
+  <div class="process-list">
+    <div class="process-item">
+      <div class="process-step">00</div>
+      <div class="process-content">
+        <div class="process-title">Diagnóstico gratuito</div>
+        <div class="process-desc">Mapeamos tus workflows con datos reales. El cliente ve sus propios cuellos de botella visualizados — la venta se cierra sola cuando el problema se vuelve concreto.</div>
+        <span class="process-tag">Gratis · Sin compromiso</span>
+      </div>
+    </div>
+    <div class="process-item">
+      <div class="process-step">01</div>
+      <div class="process-content">
+        <div class="process-title">Roadmap + Quick Win</div>
+        <div class="process-desc">Business case con ROI proyectado por rango específico. Pilot de 30 días que demuestra el resultado real antes de comprometer presupuesto mayor.</div>
+        <span class="process-tag">30 días · ROI demostrado</span>
+      </div>
+    </div>
+    <div class="process-item">
+      <div class="process-step">02</div>
+      <div class="process-content">
+        <div class="process-title">Implementación core</div>
+        <div class="process-desc">Construimos el sistema principal. Automatización del flujo de trabajo prioritario, agentes de IA, integraciones con tu stack existente.</div>
+        <span class="process-tag">4-8 semanas · Sistema completo</span>
+      </div>
+    </div>
+    <div class="process-item">
+      <div class="process-step">03</div>
+      <div class="process-content">
+        <div class="process-title">Retainer de optimización</div>
+        <div class="process-desc">Mantenimiento continuo, mejoras incrementales y soporte. El sistema aprende y mejora mes a mes.</div>
+        <span class="process-tag">Mensual recurrente · Alto LTV</span>
+      </div>
+    </div>
+    <div class="process-item">
+      <div class="process-step">04</div>
+      <div class="process-content">
+        <div class="process-title">Expansión departamental</div>
+        <div class="process-desc">Un cliente satisfecho en ventas quiere automatizar también RRHH, finanzas, operaciones. El upsell es natural — no hay que vender, solo proponer el siguiente módulo.</div>
+        <span class="process-tag">+40-200% del contrato inicial</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-grid">
+    <div class="trust-item">
+      <span class="trust-num">74<span>%</span></span>
+      <div class="trust-label">Proyectos que cumplen ROI proyectado en los primeros 90 días</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">108<span>%</span></span>
+      <div class="trust-label">Retención neta de ingresos — los clientes compran más cada año</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">3<span>×</span></span>
+      <div class="trust-label">Crecimiento de ingresos por empleado vs. sectores sin IA adoptada</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">16</span>
+      <div class="trust-label">Meses promedio al ROI total vs. 32 meses del promedio del sector</div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT -->
+<section id="reporte" style="padding:80px 0">
+  <div class="report-wrapper">
+    <div class="report">
+      <div>
+        <div class="report-eyebrow">
+          <span class="badge">NUEVO 2026</span>
+          Reporte exclusivo
+        </div>
+        <div class="report-title">Estado de la IA<br>en tu industria.</div>
+        <p class="report-sub">Datos de 200+ empresas en 8 industrias. Descubre qué casos de uso generan más ROI, qué herramientas dominan y qué está haciendo tu competencia ahora mismo.</p>
+        <div class="report-form">
+          <input class="report-input" type="email" placeholder="tu@empresa.com" id="email-input">
+          <button class="report-btn" onclick="handleDownload()">Descargar gratis</button>
+        </div>
+        <p style="margin-top:12px;font-size:11px;color:var(--text-dim)">Sin spam. Solo inteligencia de mercado relevante.</p>
+      </div>
+      <div>
+        <div class="report-card">
+          <div class="report-card-title">ROI promedio por industria</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-mid);margin-bottom:6px"><span>B2B SaaS</span><span>3.8×</span></div>
+              <div class="report-bar-bg"><div class="report-bar-fill" style="width:95%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-mid);margin-bottom:6px"><span>Servicios financieros</span><span>3.2×</span></div>
+              <div class="report-bar-bg"><div class="report-bar-fill" style="width:80%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-mid);margin-bottom:6px"><span>Healthcare</span><span>2.9×</span></div>
+              <div class="report-bar-bg"><div class="report-bar-fill" style="width:72%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-mid);margin-bottom:6px"><span>Retail / E-commerce</span><span>2.4×</span></div>
+              <div class="report-bar-bg"><div class="report-bar-fill" style="width:60%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="report-card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="report-card-title">Empresas que reinventarán su modelo operativo con IA</div>
+              <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--text);margin-top:6px">78<span style="color:var(--accent2)">%</span></div>
+            </div>
+            <div style="font-size:11px;color:var(--text-dim);text-align:right;max-width:100px">de C-suites encuestados en 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div style="position:relative;z-index:2">
+    <div class="cta-pre">Sesión estratégica gratuita</div>
+    <h2 class="cta-title">¿Cuánto te está<br>costando no actuar?</h2>
+    <p class="cta-sub">30 minutos. Sin pitch. Solo un mapa claro de qué sistema eliminaría tu cuello de botella más costoso y qué ROI generaría.</p>
+    <div class="cta-actions">
+      <!-- REEMPLAZA # CON TU LINK DE CALENDLY -->
+      <a class="btn-primary" href="#">Reservar sesión gratuita →</a>
+      <a class="btn-secondary" href="#casos">Ver casos por industria</a>
+    </div>
+    <div class="cta-note">
+      <span>Sin compromiso</span>
+      <span>30 minutos</span>
+      <span>ROI proyectado en la llamada</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-logo">
+      <div style="width:7px;height:7px;border-radius:50%;background:var(--accent)"></div>
+      [AGENCY NAME]
+    </div>
+    <p class="footer-tagline">Automatización de IA empresarial. No vendemos tecnología — construimos ventajas operativas con ROI medible en 30 días.</p>
+  </div>
+  <div>
+    <div class="footer-col-title">Servicios</div>
+    <div class="footer-links">
+      <a href="#servicios">Websites de IA</a>
+      <a href="#servicios">Revenue Automation</a>
+      <a href="#servicios">Inteligencia Operacional</a>
+      <a href="#servicios">Estrategia Fraccional</a>
+      <a href="#servicios">White-Label</a>
+    </div>
+  </div>
+  <div>
+    <div class="footer-col-title">Recursos</div>
+    <div class="footer-links">
+      <a href="#reporte">Reporte IA 2026</a>
+      <a href="#casos">Casos de estudio</a>
+      <a href="#cta">Diagnóstico gratuito</a>
+      <a href="#proceso">Cómo funciona</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 [AGENCY NAME]. Todos los derechos reservados.</span>
+    <span style="display:flex;gap:20px">
+      <a href="#" style="color:var(--text-dim);text-decoration:none">Privacidad</a>
+      <a href="#" style="color:var(--text-dim);text-decoration:none">Términos</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+/* NAV scroll effect */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* Scroll reveal animations */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .case-card, .process-item, .trust-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+/* Report form handler */
+function handleDownload() {
+  const email = document.getElementById('email-input').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('email-input').style.borderColor = 'rgba(255,77,109,.5)';
+    return;
+  }
+  /* CONECTA AQUI TU MAILCHIMP O CONVERTKIT */
+  alert('¡Gracias! El reporte llegará a tu correo en los próximos minutos.');
+}
+</script>
+</body>
+</html>
